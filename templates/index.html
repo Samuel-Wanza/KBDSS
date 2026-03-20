@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kenya Travel DSS</title>
+</head>
+<body>
+    <h1>Travel Recommendation System</h1>
+    <form method="POST">
+        Budget:
+        <select name="budget">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select><br><br>
+
+        Interest:
+        <select name="interest">
+            <option value="wildlife">Wildlife</option>
+            <option value="beach">Beach</option>
+            <option value="culture">Culture</option>
+            <option value="adventure">Adventure</option>
+        </select><br><br>
+
+        Days:
+        <input type="number" name="days" required><br><br>
+
+        <button type="submit">Get Recommendation</button>
+    </form>
+
+    {% if results %}
+        <h2>Recommended Destinations:</h2>
+        <ul>
+        {% for res in results %}
+            <li><strong>{{ res.name }}</strong> (Match Score: {{ res.score }})</li>
+        {% endfor %}
+        </ul>
+    {% elif request.method == 'POST' %}
+        <h2>No suitable destination found</h2>
+    {% endif %}
+</body>
+</html>
